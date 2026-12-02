@@ -24,7 +24,7 @@ Local runs were made through Claude Code by Tanadet Nuchaikaew on the local Post
 | AC-49 invalid ranges | TC-SUM-05 | Passed: six `400 INVALID_DATE_RANGE` with no counts; 31 days returns `200` |
 | AC-50 access and machine refusals | TC-SUM-06 | Passed: `403 MACHINE_NOT_ASSIGNED`, four `404 MACHINE_NOT_FOUND` (unknown, `x`, empty, repeated), `403 FORBIDDEN`, `401 AUTH_REQUIRED`; no body contains a count |
 | Check order | TC-SUM-07 | Passed: unassigned machine with `from > to` returns `403`, not `400` |
-| AC-51 browser summary | TC-E2E-08 | Passed on `feature/15-summary-e2e`, see TC-E2E-08 below |
+| AC-51 browser summary | TC-E2E-08 | Passed in PR #81 (`9b373a0`), see TC-E2E-08 below |
 
 ### Mutation checks
 
@@ -42,7 +42,7 @@ The operator page has a Summary card with From, To, a machine choice (All my mac
 
 ## TC-E2E-08 browser summary (AC-51)
 
-`e2e/booking-summary.spec.ts` on `feature/15-summary-e2e`, from `sprint-3-staging` at `91675cb`. Run through Claude Code by Tanadet Nuchaikaew on the local PostgreSQL 16 test database.
+`e2e/booking-summary.spec.ts`, added in PR #81 from `sprint-3-staging` at `91675cb` and merged as `9b373a0`. Run through Claude Code by Tanadet Nuchaikaew on the local PostgreSQL 16 test database.
 
 The test opens two free slots tomorrow on the fixture machine. The operator picks that date and the machine in the Summary card and reads Open slots 2, Booked 0, Bookable now 2; a student books 12:00 in a second browser context; the operator presses Show summary again and reads 2, 1, 1.
 
@@ -75,3 +75,4 @@ Not covered yet: the deployed check runs after the `d2-candidate` release reache
 | 0.1 | 2026-11-28 | Tanadet Nuchaikaew | F-08 slice: TDD order, CI runs 46130533131 (RED) and 46130817201 (GREEN), AC-45 to AC-50 results, three mutation checks, Summary section check. |
 | 0.2 | 2026-11-28 | Tanadet Nuchaikaew | Regression on `sprint-3-staging` at `b116103` before the candidate release. |
 | 0.3 | 2026-12-02 | Tanadet Nuchaikaew | TC-E2E-08 (AC-51) passed with three mutation checks. |
+| 0.4 | 2026-12-02 | Tanadet Nuchaikaew | PR #81 review: branch references replaced by the PR and its merge commit. |
