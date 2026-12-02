@@ -63,7 +63,7 @@ The PR #77 review suggested reading the three counts in one `RepeatableRead` tra
 | Step | Commit | Run | Result |
 |---|---|---|---|
 | Tests first | `10ec212` | Local 3 runs, then CI run 46912584000 on PR #83 | RED: TC-SUM-08 failed every time with reads such as `open 8, booked 1, bookable 8`; the other tests passed |
-| Counts in one `RepeatableRead` transaction | `f310d1a` | Local 5 runs of the summary file, then CI on PR #83 | GREEN: 8 of 8 summary tests each run; full run `npm test` 75 passed (75), `npm run test:e2e` 8 passed, `npm run verify:restart` passed |
+| Counts in one `RepeatableRead` transaction | `f310d1a` | Local 5 runs of the summary file, then CI run 46917613041 on PR #83 (at `8b1dd90`, docs only after `f310d1a`) | GREEN: 8 of 8 summary tests each run; full run `npm test` 75 passed (75), `npm run test:e2e` 8 passed, `npm run verify:restart` passed |
 
 Local runs were made through Claude Code by Tanadet Nuchaikaew on the local PostgreSQL 16 test database.
 
