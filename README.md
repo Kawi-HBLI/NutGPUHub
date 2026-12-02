@@ -2,7 +2,7 @@
 
 NutGPUHub lets university students reserve one-hour time slots on GPU machines and lets machine operators manage availability for their assigned machines.
 
-**Course:** CPE 334, Semester 1/2026 · **Theme:** 1. Appointment and Scheduling System · **Repository:** https://github.com/Kawi-HBLI/NutGPUHub · **Sprint 1 release:** to be tagged on `main`
+**Course:** CPE 334, Semester 1/2026 · **Theme:** 1. Appointment and Scheduling System · **Repository:** https://github.com/Kawi-HBLI/NutGPUHub · **Releases:** `sprint-1`, `sprint-2`, `d2-candidate` on `main` · **Demo:** https://nutgpuhub-656822189084.asia-southeast1.run.app
 
 ## Team
 
@@ -13,13 +13,25 @@ NutGPUHub lets university students reserve one-hour time slots on GPU machines a
 
 Student IDs are listed in the submitted PDF, not in this public repository.
 
+## Status
+
+| Feature | What it does | Status |
+|---|---|---|
+| F-01 to F-04 | Sign in, operators open slots, students book, both see saved bookings | Released in `sprint-1` |
+| F-05 | A student cancels an upcoming booking | Released in `sprint-2` |
+| F-06 | A student moves a booking to another free slot | Released in `sprint-2` |
+| F-07 | An operator closes an unbooked slot | Released in `sprint-2` |
+| F-08 | An operator sees open, booked and bookable counts for a date range | API and Summary card released in `d2-candidate`; browser test (AC-51) merged into `sprint-3-staging` in PR #81 |
+
+Work for the final release is listed in the [Sprint 3 remaining work](docs/sprints/sprint-3/remaining-work.md).
+
 ## Branches
 
-Feature branches start from `sprint-1-staging`. Teammate-reviewed PRs merge into `sprint-1-staging`, and the accepted staging release merges into `main`.
+Each sprint has a staging branch (`sprint-1-staging`, `sprint-2-staging`, `sprint-3-staging`). Feature branches start from the current staging branch. Tanadet opens each PR; Thawat reviews and merges it into staging. An accepted staging release merges into `main` through a release PR, which deploys the demo.
 
-## Sprint 1 review package
+## Documents
 
-F-01 to F-04 have reviewed implementations in `sprint-1-staging`. DOC-01 (#11) reviews the post-F-04 document refinement. See the [verification record](docs/sprints/sprint-1/verification.md) for execution results and coverage status.
+See the verification records for execution results and coverage status.
 
 | Document | Review focus |
 |---|---|
@@ -35,10 +47,16 @@ F-01 to F-04 have reviewed implementations in `sprint-1-staging`. DOC-01 (#11) r
 | [Sprint 1 verification](docs/sprints/sprint-1/verification.md) | AC-to-actual-test mapping, tested commits and explicit gaps |
 | [Deliverable 1 checklist](docs/sprints/sprint-1/submission-checklist.md) | Complete A-F content, release evidence and private PDF submission gates |
 | [UI-01 verification](docs/sprints/sprint-1/ui-verification.md) | Shared visual system, before/after screenshots, keyboard/contrast checks and UI regression results |
+| [Sprint 2 feature contracts](docs/sprints/sprint-2/feature-contracts.md) and [test specification](docs/sprints/sprint-2/test-specification.md) | F-05 to F-07 behavior, AC-24 to AC-44 and their tests |
+| [Sprint 2 verification](docs/sprints/sprint-2/verification.md) | TDD runs, AC results and the deployed release check |
+| [Sprint 2 change register](docs/sprints/sprint-2/change-register.md) | Changes, defects and baseline revisions since Sprint 1 |
+| [Sprint 3 feature contracts](docs/sprints/sprint-3/feature-contracts.md) and [test specification](docs/sprints/sprint-3/test-specification.md) | F-08 behavior, AC-45 to AC-51 and their tests |
+| [Sprint 3 verification](docs/sprints/sprint-3/verification.md) | F-08 TDD runs, AC results and mutation checks |
+| [Sprint 3 remaining work](docs/sprints/sprint-3/remaining-work.md) | Status and the work left for the final release |
 
-Use the [project board](https://github.com/users/Kawi-HBLI/projects/6), [Issues](https://github.com/Kawi-HBLI/NutGPUHub/issues) and [milestones](https://github.com/Kawi-HBLI/NutGPUHub/milestones) to follow current work. F-05 to F-08 remain planned for later sprints. The original nine FR IDs stay stable; dotted subrequirements explain their observable behavior without adding new features.
+Use the [project board](https://github.com/users/Kawi-HBLI/projects/6), [Issues](https://github.com/Kawi-HBLI/NutGPUHub/issues) and [milestones](https://github.com/Kawi-HBLI/NutGPUHub/milestones) to follow current work. The original nine FR IDs stay stable; dotted subrequirements explain their observable behavior without adding new features.
 
-## Run Sprint 1 locally
+## Run locally
 
 Use Node.js 24 and PostgreSQL. Create separate development and test databases and give the configured database user access to each. From the repository root, copy `.env.example` to `.env`, update both database URLs, and set a private `DEMO_PASSWORD` for the prepared accounts.
 
@@ -69,19 +87,19 @@ Remove-Item Env:DATABASE_URL
 npm test
 ```
 
-The browser journeys (`TC-E2E-01`, `TC-E2E-02`) use Playwright against the migrated test database. Install Chromium once, then run the suite. Playwright builds the app and starts it on `http://127.0.0.1:3100` with `TEST_DATABASE_URL`, so port 3100 must be free.
+The browser journeys (`TC-E2E-01` to `TC-E2E-08`, in `e2e/`) use Playwright against the migrated test database. Install Chromium once, then run the suite. Playwright builds the app and starts it on `http://127.0.0.1:3100` with `TEST_DATABASE_URL`, so port 3100 must be free.
 
 ```powershell
 npx playwright install chromium
 npm run test:e2e
 ```
 
-`TC-PERSIST-01` also has a system-level check that stops and restarts the real Node process. It builds the app, books a slot through a server on port 3101 using `TEST_DATABASE_URL`, stops that process, starts a new one, and reads the booking back with the same session. It removes its own records afterwards.
+`TC-PERSIST-01` and `TC-PERSIST-02` also have a system-level check that stops and restarts the real Node process. It builds the app, books a slot through a server on port 3101 using `TEST_DATABASE_URL`, cancels a booking, closes a slot and moves a booking, stops that process, starts a new one, and reads everything back with the same session. It removes its own records afterwards.
 
 ```powershell
 npm run verify:restart
 ```
 
-Students see their saved reservations under **My bookings**, and operators see who booked each slot in the machine schedule.
+Students see their saved reservations under **My bookings**, where they can cancel or move an upcoming booking. Operators see who booked each slot in the machine schedule, can close an unbooked slot, and read slot counts in the **Summary** card.
 
 Keep real run output, screenshots and TDD evidence locally under `evidence/<feature>/`; Git excludes that directory. Copy the selected evidence into the private submission PDF and follow the [verification record](docs/sprints/sprint-1/verification.md).

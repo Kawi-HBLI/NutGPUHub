@@ -12,7 +12,7 @@ Sprint 1 test IDs refer to the [test specification](sprints/sprint-1/test-specif
 | FR-06 | F-05 | 2 | AC-24 to AC-29. `TC-CANCEL-01` to `TC-CANCEL-05`, `TC-PERSIST-02`, `TC-DB-01`, `TC-DB-02`, `TC-E2E-05`. Passed; released in `sprint-2` (`426da1f`). |
 | FR-07 | F-06 | 2 | AC-30 to AC-36, AC-42, AC-43. `TC-MOVE-01` to `TC-MOVE-09`, `TC-PERSIST-02`, `TC-E2E-06`. Passed; released in `sprint-2` (`426da1f`). |
 | FR-08 | F-07 | 2 | AC-37 to AC-41, AC-44. `TC-CLOSE-01` to `TC-CLOSE-06`, `TC-PERSIST-02`, `TC-MOVE-07`, `TC-E2E-07`. Passed; released in `sprint-2` (`426da1f`). |
-| FR-09 | F-08 | 3 | AC-45 to AC-51 (Sprint 3 contract 0.2). Passed on `sprint-3-staging` (PR #77), see the [Sprint 3 verification](sprints/sprint-3/verification.md): `TC-SUM-01` to `TC-SUM-07`. `TC-E2E-08` (AC-51) passed on `feature/15-summary-e2e`. |
+| FR-09 | F-08 | 3 | AC-45 to AC-51 (Sprint 3 contract 0.2). Passed on `sprint-3-staging` (PR #77), see the [Sprint 3 verification](sprints/sprint-3/verification.md): `TC-SUM-01` to `TC-SUM-07`. `TC-E2E-08` (AC-51) passed in PR #81 (`9b373a0`). |
 | BR-01 | F-02, F-03 | 1 | AC-02, AC-03, AC-04, AC-05, AC-17. `TC-TIME-01`, `TC-SLOT-01`, `TC-SLOT-03`, `TC-BOOK-02`, `TC-BOOK-03`. Sprint 2 (passed, released in `sprint-2`): AC-27, AC-35, AC-41, AC-42, AC-44. `TC-DB-01`, `TC-CANCEL-04`, `TC-MOVE-06`, `TC-MOVE-08`, `TC-CLOSE-05`, `TC-CLOSE-06`. |
 | BR-02 | F-01, F-02, F-03, F-04, F-08 | 1 | AC-08, AC-09, AC-10, AC-12, AC-14, AC-18. `TC-BOOK-01`, `TC-ACCESS-01`, `TC-ACCESS-02`, `TC-ACCESS-03`. Sprint 2 (passed, released in `sprint-2`, see the [Sprint 2 verification](sprints/sprint-2/verification.md)): AC-25, AC-34, AC-40. `TC-CANCEL-02`, `TC-MOVE-05`, `TC-CLOSE-04`. Sprint 3 (passed on `sprint-3-staging`, PR #77, see the [Sprint 3 verification](sprints/sprint-3/verification.md)): AC-50. `TC-SUM-06`. |
 | BR-03 | F-06 | 2 | AC-30, AC-31, AC-35, AC-42, AC-43, AC-44. `TC-MOVE-01`, `TC-MOVE-02`, `TC-MOVE-06`, `TC-MOVE-08`, `TC-MOVE-09`, `TC-CLOSE-06`. Passed; released in `sprint-2` (`426da1f`). |
@@ -54,11 +54,11 @@ Each dotted ID is defined in the SRS and inherits its original parent. Existing 
 | FR-08.1 | F-07 | 2 | AC-37, AC-39, AC-40 | Passed (`sprint-2`): TC-CLOSE-01, TC-CLOSE-03, TC-CLOSE-04, TC-PERSIST-02 |
 | FR-08.2 | F-07 | 2 | AC-36, AC-38, AC-41, AC-44 | Passed (`sprint-2`): TC-CLOSE-02, TC-CLOSE-05, TC-CLOSE-06, TC-MOVE-07, TC-E2E-07 |
 | FR-09.1 | F-08 | 3 | AC-46, AC-47, AC-49, AC-50 (Sprint 3 contract 0.2) | Passed on PR #77: TC-SUM-02, TC-SUM-03, TC-SUM-05 to 07 |
-| FR-09.2 | F-08 | 3 | AC-45, AC-48, AC-51 (Sprint 3 contract 0.2) | Passed on PR #77: TC-SUM-01, TC-SUM-04. TC-E2E-08 passed on `feature/15-summary-e2e` |
+| FR-09.2 | F-08 | 3 | AC-45, AC-48, AC-51 (Sprint 3 contract 0.2) | Passed on PR #77: TC-SUM-01, TC-SUM-04. TC-E2E-08 passed in PR #81 |
 
 ## Coverage gaps
 
-Every baseline FR, its observable children, BR and NFR has a feature or responsibility and a sprint. Sprint 1 execution gaps are listed in the [verification record](sprints/sprint-1/verification.md). Sprint 2 requirements have AC and test IDs from the [Sprint 2 test specification](sprints/sprint-2/test-specification.md) (contracts 0.3); they passed on `sprint-2-staging`, were released in `sprint-2` (`426da1f`) and passed the deployed check, all recorded in the [Sprint 2 verification](sprints/sprint-2/verification.md). Sprint 3 (FR-09) has AC-45 to AC-51 and test IDs from the [Sprint 3 test specification](sprints/sprint-3/test-specification.md) (contract 0.2); AC-45 to AC-50 passed on `sprint-3-staging` (PR #77). AC-51 (`TC-E2E-08`) passed on `feature/15-summary-e2e`.
+Every baseline FR, its observable children, BR and NFR has a feature or responsibility and a sprint. Sprint 1 execution gaps are listed in the [verification record](sprints/sprint-1/verification.md). Sprint 2 requirements have AC and test IDs from the [Sprint 2 test specification](sprints/sprint-2/test-specification.md) (contracts 0.3); they passed on `sprint-2-staging`, were released in `sprint-2` (`426da1f`) and passed the deployed check, all recorded in the [Sprint 2 verification](sprints/sprint-2/verification.md). Sprint 3 (FR-09) has AC-45 to AC-51 and test IDs from the [Sprint 3 test specification](sprints/sprint-3/test-specification.md) (contract 0.2); AC-45 to AC-50 passed on `sprint-3-staging` (PR #77). AC-51 (`TC-E2E-08`) passed in PR #81, merged into `sprint-3-staging` as `9b373a0`.
 
 ## Results at the Deliverable 2 candidate
 
@@ -70,7 +70,7 @@ Every baseline FR, its observable children, BR and NFR has a feature or responsi
 | FR-08, BR-02, NFR-01 | F-07 | 2 | AC-37 to AC-41, AC-44 (BR-02 and NFR-01: AC-40) | `tests/close-slot.test.ts`, `e2e/close-slot.spec.ts`, `scripts/process-restart-check.ts` | Passed; live check passed | `sprint-2` (`426da1f`) |
 | Cross-feature | F-03, F-05 to F-07 | 2 | TC-X-01 | `tests/cross-feature.test.ts` | Passed | `sprint-2` (`426da1f`) |
 | FR-09, BR-02, NFR-01 | F-08 | 3 | AC-45 to AC-50 | `tests/booking-summary.test.ts` | Passed | `sprint-3-staging` (`b116103`) |
-| FR-09 | F-08 | 3 | AC-51 | `TC-E2E-08` | Passed on `feature/15-summary-e2e`, three mutation checks | Merge into `sprint-3-staging`, then the final release |
+| FR-09 | F-08 | 3 | AC-51 | `TC-E2E-08` (not written) | Not run | Not in the candidate. Passed later in PR #81 (`9b373a0`), after this snapshot |
 | NFR-02 | Durable storage | 1, 2 | AC-15, AC-29, AC-30, AC-37 | `scripts/process-restart-check.ts`; deployed redeploy check | Passed | `sprint-2` (`426da1f`), revisions `nutgpuhub-00010-4jv` and `nutgpuhub-00011-c4f` |
 
 ## Approved changes
@@ -103,3 +103,4 @@ The November 7 post-F-04 refinement keeps FR-01 to FR-09, F-01 to F-08 and AC-01
 | 0.10 | 2026-11-28 | Tanadet Nuchaikaew | F-08 rows point to the TC-SUM runs on PR #77; TC-E2E-08 stays planned. |
 | 0.11 | 2026-11-28 | Tanadet Nuchaikaew | Deliverable 2: Sprint 2 rows marked passed and released in `sprint-2`; results table at the candidate; F-08 AC-51 and the F-08 deployed check shown as not run. BR-02 and NFR-01 added to the Sprint 1 and F-05 to F-07 result rows (PR #79 review). |
 | 0.12 | 2026-12-02 | Tanadet Nuchaikaew | AC-51 rows point to the TC-E2E-08 run. |
+| 0.13 | 2026-12-02 | Tanadet Nuchaikaew | PR #81 review: the Deliverable 2 results row for AC-51 stays Not run with a note; branch references replaced by PR #81. |
