@@ -195,3 +195,40 @@ test('TC-SUM-07 the machine is checked before the range', async () => {
   expect(result.body.error.code).toBe('MACHINE_NOT_ASSIGNED');
   expectNoCounts(result.body);
 });
+
+test('TC-SUM-08 the three counts come from one moment while bookings change', async () => {
+  // A consistent read can never show booked + bookable above open (a booked slot is not bookable,
+  // and neither count includes a closed slot). Three reads from different moments can, when a
+  // booking is made or cancelled between them.
+  const date = '2031-06-01';
+  const hours = [9, 10, 11, 12, 13, 14, 15, 16];
+  const slots = await Promise.all(hours.map(hour => slot(`${date}T${String(hour).padStart(2, '0')}:00:00+07:00`)));
+  const starts = new Map(await Promise.all(slots.map(async id =>
+    [id, (await database.slot.findUniqueOrThrow({ where: { id } })).startAt] as const)));
+  const query = `from=${date}&to=${date}&machineId=${gpu01}`;
+  const deadline = Date.now() + 3_000;
+  let reads = 0;
+  const mixed: object[] = [];
+
+  // Writer: books and cancels the slots in turn until the deadline.
+  const writer = (async () => {
+    while (Date.now() < deadline) {
+      for (const slotId of slots) {
+        const row = await database.booking.create({ data: { slotId, slotStartAt: starts.get(slotId)!, studentId: users[STUDENT] } });
+        await database.booking.update({ where: { id: row.id }, data: { status: 'cancelled', cancelledAt: new Date() } });
+      }
+    }
+  })();
+  // Readers: four summaries at a time until the deadline.
+  while (Date.now() < deadline) {
+    const batch = await Promise.all([1, 2, 3, 4].map(() => counts(query)));
+    for (const c of batch) {
+      reads++;
+      if (c.open !== hours.length || c.booked + c.bookable > c.open) mixed.push(c);
+    }
+  }
+  await writer;
+
+  expect(reads).toBeGreaterThan(20);
+  expect(mixed).toEqual([]);
+});
