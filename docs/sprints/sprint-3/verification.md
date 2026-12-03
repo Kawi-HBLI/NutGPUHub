@@ -77,7 +77,46 @@ Run through Claude Code by Tanadet Nuchaikaew on the local PostgreSQL 16 test da
 | `npm run test:e2e` | 7 passed |
 | `npm run verify:restart` | TC-PERSIST-01 and the cancel, close and reschedule parts of TC-PERSIST-02 passed |
 
-Not covered yet: the deployed check runs after the `d2-candidate` release reaches `main`.
+The deployed check of `d2-candidate` is in the Deliverable 2 report. The final release check is below.
+
+## Final release
+
+### Regression before the release
+
+Run through Claude Code by Tanadet Nuchaikaew on the local PostgreSQL 16 test database, at `b03db1a` (PR #81 to #85 merged).
+
+| Check | Result |
+|---|---|
+| Server and client type checks | Clean |
+| `npm test` | 75 passed (75), 13 files |
+| `npm run test:e2e` | 8 passed |
+| `npm run verify:restart` | Passed |
+| CI on release PR #86 | `test-and-docker` passed, run 47065473828 |
+
+### Deployed check
+
+PR #86 merged into `main` at `fd31ea7` by Thawat Boonsuk. No migration in this release.
+
+| Item | Result |
+|---|---|
+| Deploy demo | Run 47071894527, success |
+| Smoke test | Health, ready, page and both origin checks passed; sign-in skipped (no smoke credentials configured) |
+| Cloud Run revision | `nutgpuhub-00013-c9j` |
+| `/api/version` | `fd31ea7c07ae55281eb5d21512810b9c0a78826a` |
+| Footer | "Release fd31ea7" for `operator-a` and `student-a` |
+
+Checked through Claude Code in a browser on 2026-12-03; the user signed in to each account.
+
+| Check | Result |
+|---|---|
+| No session: summary | `401` |
+| `operator-a`: summary for 2026-12-21, `GPU-01` and All my machines | 3 / 3 / 0, matching the schedule left by the UAT re-test |
+| `operator-a`: schedule for 2026-12-21 on `GPU-01` | 09:00 booking #14 (`student-b`), 10:00 #15 and 11:00 #13 (`student-a`), 15:00 closed: unchanged after the deploy |
+| `student-a`: summary | `403 FORBIDDEN`; no Summary card on the page |
+| `student-a`: My bookings for 2026-12-21 | #11 cancelled, #12 rescheduled, #13, #15 and #16 (`GPU-02`) confirmed |
+| `student-a`: booking #14 of `student-b` | `404` |
+
+Not covered: no new booking was made on the live site, to leave the UAT data as it was. Booking was last checked live in the UAT re-test on `5c48cf6`; this release does not change the booking code.
 
 ## Version history
 
@@ -88,3 +127,4 @@ Not covered yet: the deployed check runs after the `d2-candidate` release reache
 | 0.3 | 2026-12-02 | Tanadet Nuchaikaew | TC-E2E-08 (AC-51) passed with three mutation checks. |
 | 0.4 | 2026-12-02 | Tanadet Nuchaikaew | PR #81 review: branch references replaced by the PR and its merge commit. |
 | 0.5 | 2026-12-02 | Tanadet Nuchaikaew | TC-SUM-08 RED and GREEN for the one-snapshot counts. |
+| 0.6 | 2026-12-03 | Tanadet Nuchaikaew | Final release: regression at `b03db1a` and the deployed check of `fd31ea7`. |
