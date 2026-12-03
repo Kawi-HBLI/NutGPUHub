@@ -2,7 +2,7 @@
 
 NutGPUHub lets university students reserve one-hour time slots on GPU machines and lets machine operators manage availability for their assigned machines.
 
-**Course:** CPE 334, Semester 1/2026 · **Theme:** 1. Appointment and Scheduling System · **Repository:** https://github.com/Kawi-HBLI/NutGPUHub · **Releases:** `sprint-1`, `sprint-2`, `d2-candidate` on `main` · **Demo:** https://nutgpuhub-656822189084.asia-southeast1.run.app
+**Course:** CPE 334, Semester 1/2026 · **Theme:** 1. Appointment and Scheduling System · **Repository:** https://github.com/Kawi-HBLI/NutGPUHub · **Releases:** `sprint-1`, `sprint-2`, `d2-candidate`, `final` on `main` · **Demo:** https://nutgpuhub-656822189084.asia-southeast1.run.app
 
 ## Team
 
@@ -21,9 +21,9 @@ Student IDs are listed in the submitted PDF, not in this public repository.
 | F-05 | A student cancels an upcoming booking | Released in `sprint-2` |
 | F-06 | A student moves a booking to another free slot | Released in `sprint-2` |
 | F-07 | An operator closes an unbooked slot | Released in `sprint-2` |
-| F-08 | An operator sees open, booked and bookable counts for a date range | API and Summary card released in `d2-candidate`; browser test (AC-51) merged into `sprint-3-staging` in PR #81 |
+| F-08 | An operator sees open, booked and bookable counts for a date range | Released in `final`: API, Summary card, browser test (AC-51) and counts from one snapshot |
 
-Work for the final release is listed in the [Sprint 3 remaining work](docs/sprints/sprint-3/remaining-work.md).
+The final release and its deployed check are recorded in the [Sprint 3 verification](docs/sprints/sprint-3/verification.md#final-release); what is left is in the [Sprint 3 remaining work](docs/sprints/sprint-3/remaining-work.md).
 
 ## Branches
 
