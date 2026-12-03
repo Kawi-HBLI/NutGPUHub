@@ -117,6 +117,8 @@ Each case lists the feature, acceptance criteria (AC) and requirements it checks
 
 Filled in by the UAT Team. Use one row per case; a case passes only when every step matches "Expected".
 
+The Product Team copied the rows below, the limits and the sign-off from the UAT Team's results file of 2026-12-03 (`uat-nutgpuhub-results.md`), sent to us by the UAT Team and kept by the Product Team outside Git. Only the wording was shortened; no result was changed.
+
 | Case | Date and tester | Version (footer) | Result (Pass / Fail) | Observations | Finding ID |
 |---|---|---|---|---|---|
 | UAT-07 | 2026-12-03, Bank848 (Claude-driven) | 5c48cf6 | Pass | All 10 steps matched. Booking #11 (`student-a`, 09:00) cancelled with "Cancelled at 11:14 on 2026-12-03" and no Cancel or Move button; 09:00 offered again; `student-b` booked it as #14 and the schedule showed "Booked by student-b (booking #14)". Steps 9 and 10: `operator-b` opened `GPU-02` 09:00 and `student-a` booked it as #16 although the cancelled #11 was at 09:00. See limits 3 and 4. | none |
@@ -149,10 +151,12 @@ Use one row per finding, with IDs NF-03 onward (NF-01 and NF-02 were the Lab 6 f
 
 ### Sign-off
 
+Accept is the UAT Team's own decision, copied as written. Product Team note: no step failed, and the eight limits concern how the run was done (one browser profile, order, no screenshots, accessible names), not how the product behaved.
+
 | Item | Value |
 |---|---|
 | UAT Team decision | Accept |
-| Signed by | Sitthichai Phirompan (`Bank848`). Kamolpop Vitayarat has not yet confirmed. |
+| Signed by | Sitthichai Phirompan (`Bank848`). The second UAT Team member has not yet confirmed. |
 | Date | 2026-12-03 |
 
 ## Version history
@@ -162,3 +166,4 @@ Use one row per finding, with IDs NF-03 onward (NF-01 and NF-02 were the Lab 6 f
 | 0.1 | 2026-12-03 | Tanadet Nuchaikaew | UAT-07 to UAT-10 for F-05 to F-08, handoff for the deployed `d2-candidate`, results and findings forms. |
 | 0.2 | 2026-12-03 | Tanadet Nuchaikaew | PR #84 review: UAT-07 covers the second part of AC-27; AC-39 and AC-50 UI sides added to the Covers lines. |
 | 0.3 | 2026-12-03 | Tanadet Nuchaikaew | UAT Team results recorded: four passes, no findings, limits of the run, sign-off by one member. |
+| 0.4 | 2026-12-03 | Tanadet Nuchaikaew | PR #85 review: source of the results stated; the unconfirmed member is not named; note on the Accept decision. |
