@@ -56,6 +56,17 @@ There is no RED run: the Summary card was merged in PR #77 before this test was 
 
 Full suites on the branch: `npm test` 74 passed (74), 13 files; `npm run test:e2e` 8 passed; type checks clean.
 
+## TC-SUM-08 counts from one snapshot
+
+The PR #77 review suggested reading the three counts in one `RepeatableRead` transaction. TC-SUM-08 checks that no response shows `booked + bookable` above `open` while bookings are made and cancelled.
+
+| Step | Commit | Run | Result |
+|---|---|---|---|
+| Tests first | `10ec212` | Local 3 runs, then CI run 46912584000 on PR #83 | RED: TC-SUM-08 failed every time with reads such as `open 8, booked 1, bookable 8`; the other tests passed |
+| Counts in one `RepeatableRead` transaction | `f310d1a` | Local 5 runs of the summary file, then CI run 46917613041 on PR #83 (at `8b1dd90`, docs only after `f310d1a`) | GREEN: 8 of 8 summary tests each run; full run `npm test` 75 passed (75), `npm run test:e2e` 8 passed, `npm run verify:restart` passed |
+
+Local runs were made through Claude Code by Tanadet Nuchaikaew on the local PostgreSQL 16 test database.
+
 ## Regression on `sprint-3-staging`
 
 Run through Claude Code by Tanadet Nuchaikaew on the local PostgreSQL 16 test database, at `b116103` (PR #76 and #77 merged, so `main` with TC-X-01 is included).
@@ -76,3 +87,4 @@ Not covered yet: the deployed check runs after the `d2-candidate` release reache
 | 0.2 | 2026-11-28 | Tanadet Nuchaikaew | Regression on `sprint-3-staging` at `b116103` before the candidate release. |
 | 0.3 | 2026-12-02 | Tanadet Nuchaikaew | TC-E2E-08 (AC-51) passed with three mutation checks. |
 | 0.4 | 2026-12-02 | Tanadet Nuchaikaew | PR #81 review: branch references replaced by the PR and its merge commit. |
+| 0.5 | 2026-12-02 | Tanadet Nuchaikaew | TC-SUM-08 RED and GREEN for the one-snapshot counts. |
