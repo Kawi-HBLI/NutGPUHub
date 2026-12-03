@@ -34,8 +34,8 @@ All four accounts share one password, sent privately through the course handoff,
 
 ### Test data, order and cleanup
 
-- **UAT date (D):** a future date the teams agree on, at least one day after the session, with no slots yet on `GPU-01`. Use date D in every case.
-- **Hours:** the cases use `GPU-01` at 09:00, 10:00, 11:00 and 15:00 on D. Each case uses its own hours.
+- **UAT date (D):** a future date the teams agree on, at least one day after the session, with no slots yet on `GPU-01` or `GPU-02`. Use date D in every case.
+- **Hours:** the cases use `GPU-01` at 09:00, 10:00, 11:00 and 15:00 and `GPU-02` at 09:00 on D. Each case uses its own hours.
 - **Order:** run UAT-07 to UAT-10 in order. UAT-10 counts the slots that UAT-07 to UAT-09 leave behind.
 - **Date after reload:** the booking and schedule dates go back to today after every page reload or sign-in. Set the date to D again before reading a list.
 - **Shared data:** the live database holds our own earlier records (for example bookings #1 to #10). Ignore records on other dates.
