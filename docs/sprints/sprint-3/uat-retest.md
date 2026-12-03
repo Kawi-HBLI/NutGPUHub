@@ -49,8 +49,8 @@ Each case lists the feature, acceptance criteria (AC) and requirements it checks
 ### UAT-07: A student cancels a booking and the slot can be booked again
 
 - **Covers:** F-05 · AC-24, AC-27 · FR-06, BR-01
-- **Role:** Operator A, Student A, Student B
-- **Preconditions:** no slot on `GPU-01` at D 09:00.
+- **Role:** Operator A, Operator B, Student A, Student B
+- **Preconditions:** no slot on `GPU-01` or `GPU-02` at D 09:00.
 
 | Step | Action | Expected |
 |---|---|---|
@@ -62,6 +62,8 @@ Each case lists the feature, acceptance criteria (AC) and requirements it checks
 | 6 | Reload, set the booking date to D again. | Booking #N is still **Cancelled**. `GPU-01` 09:00 is offered again with a **Book** button. |
 | 7 | In a third private window, sign in as `student-b`, set the date to D and book `GPU-01` 09:00. | "Your booking is confirmed." Write down the booking number. |
 | 8 | In the operator window, reload and set the schedule date to D. | 09:00–10:00 shows "Booked by **student-b**". |
+| 9 | Sign out, sign in as `operator-b` and open `GPU-02` at D `09:00`. | "Opened 09:00–10:00." |
+| 10 | As `student-a`, set the date to D and book `GPU-02` 09:00. | "Your booking is confirmed." The cancelled booking #N no longer blocks `student-a` at 09:00. |
 
 ### UAT-08: A student moves a booking to another free slot
 
@@ -81,7 +83,7 @@ Each case lists the feature, acceptance criteria (AC) and requirements it checks
 
 ### UAT-09: An operator closes an unbooked slot
 
-- **Covers:** F-07 · AC-37, AC-38 · FR-08
+- **Covers:** F-07 · AC-37, AC-38, AC-39 (UI side: no Close on a booked slot) · FR-08
 - **Role:** Operator A, Student A
 - **Preconditions:** no slot on `GPU-01` at D 15:00; UAT-08 done.
 
@@ -96,7 +98,7 @@ Each case lists the feature, acceptance criteria (AC) and requirements it checks
 
 ### UAT-10: An operator reads the booking summary
 
-- **Covers:** F-08 · AC-45, AC-47, AC-49, AC-51 · FR-09
+- **Covers:** F-08 · AC-45, AC-47, AC-49, AC-51, AC-50 (UI side: no Summary for a student) · FR-09
 - **Role:** Operator A, Student A, Student B
 - **Preconditions:** UAT-07 to UAT-09 done. On `GPU-01` at D: 09:00 booked by `student-b`, 10:00 free, 11:00 booked by `student-a` (#Q), 15:00 closed.
 
@@ -143,3 +145,4 @@ Use one row per finding, with IDs NF-03 onward (NF-01 and NF-02 were the Lab 6 f
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 0.1 | 2026-12-03 | Tanadet Nuchaikaew | UAT-07 to UAT-10 for F-05 to F-08, handoff for the deployed `d2-candidate`, results and findings forms. |
+| 0.2 | 2026-12-03 | Tanadet Nuchaikaew | PR #84 review: UAT-07 covers the second part of AC-27; AC-39 and AC-50 UI sides added to the Covers lines. |
