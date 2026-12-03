@@ -24,7 +24,7 @@ Local runs were made through Claude Code by Tanadet Nuchaikaew on the local Post
 | AC-49 invalid ranges | TC-SUM-05 | Passed: six `400 INVALID_DATE_RANGE` with no counts; 31 days returns `200` |
 | AC-50 access and machine refusals | TC-SUM-06 | Passed: `403 MACHINE_NOT_ASSIGNED`, four `404 MACHINE_NOT_FOUND` (unknown, `x`, empty, repeated), `403 FORBIDDEN`, `401 AUTH_REQUIRED`; no body contains a count |
 | Check order | TC-SUM-07 | Passed: unassigned machine with `from > to` returns `403`, not `400` |
-| AC-51 browser summary | TC-E2E-08 | Planned. Remaining work for 13 December |
+| AC-51 browser summary | TC-E2E-08 | Passed in PR #81 (`9b373a0`), see TC-E2E-08 below |
 
 ### Mutation checks
 
@@ -38,7 +38,34 @@ Each change was made by hand in `server/summary.ts`, the TC-SUM tests were run, 
 
 ### Minimal Summary section
 
-The operator page has a Summary card with From, To, a machine choice (All my machines omits `machineId`) and the three counts. It was checked through Claude Code with a temporary Playwright script, not committed, against the local build at 1280 px and 390 px widths: the counts showed 3, 0, 3 for three free slots on one date, and the card stacked under the other cards on the phone width with no horizontal scroll. The committed browser test for it is TC-E2E-08, planned for 13 December.
+The operator page has a Summary card with From, To, a machine choice (All my machines omits `machineId`) and the three counts. It was checked through Claude Code with a temporary Playwright script, not committed, against the local build at 1280 px and 390 px widths: the counts showed 3, 0, 3 for three free slots on one date, and the card stacked under the other cards on the phone width with no horizontal scroll. The committed browser test for it is TC-E2E-08, below.
+
+## TC-E2E-08 browser summary (AC-51)
+
+`e2e/booking-summary.spec.ts`, added in PR #81 from `sprint-3-staging` at `91675cb` and merged as `9b373a0`. Run through Claude Code by Tanadet Nuchaikaew on the local PostgreSQL 16 test database.
+
+The test opens two free slots tomorrow on the fixture machine. The operator picks that date and the machine in the Summary card and reads Open slots 2, Booked 0, Bookable now 2; a student books 12:00 in a second browser context; the operator presses Show summary again and reads 2, 1, 1.
+
+There is no RED run: the Summary card was merged in PR #77 before this test was written, so the test passed on its first run (3 of 3 runs). The mutation checks below show that it fails when the card is wrong. Each change was made by hand in `client/summary.tsx` and restored with `git restore`.
+
+| Mutation | Result | What it shows |
+|---|---|---|
+| Booked shows the bookable value | Failed: Booked `2` instead of `0` | Each count is read under its own label |
+| The machine choice is not sent | Failed: the line with the machine code and date is not found (the card shows All my machines) | The machine filter reaches the request |
+| Show summary keeps the old result | Failed: Booked `0` instead of `1` after the booking | The refresh reads the new counts |
+
+Full suites on the branch: `npm test` 74 passed (74), 13 files; `npm run test:e2e` 8 passed; type checks clean.
+
+## TC-SUM-08 counts from one snapshot
+
+The PR #77 review suggested reading the three counts in one `RepeatableRead` transaction. TC-SUM-08 checks that no response shows `booked + bookable` above `open` while bookings are made and cancelled.
+
+| Step | Commit | Run | Result |
+|---|---|---|---|
+| Tests first | `10ec212` | Local 3 runs, then CI run 46912584000 on PR #83 | RED: TC-SUM-08 failed every time with reads such as `open 8, booked 1, bookable 8`; the other tests passed |
+| Counts in one `RepeatableRead` transaction | `f310d1a` | Local 5 runs of the summary file, then CI run 46917613041 on PR #83 (at `8b1dd90`, docs only after `f310d1a`) | GREEN: 8 of 8 summary tests each run; full run `npm test` 75 passed (75), `npm run test:e2e` 8 passed, `npm run verify:restart` passed |
+
+Local runs were made through Claude Code by Tanadet Nuchaikaew on the local PostgreSQL 16 test database.
 
 ## Regression on `sprint-3-staging`
 
@@ -58,3 +85,6 @@ Not covered yet: the deployed check runs after the `d2-candidate` release reache
 |---|---|---|---|
 | 0.1 | 2026-11-28 | Tanadet Nuchaikaew | F-08 slice: TDD order, CI runs 46130533131 (RED) and 46130817201 (GREEN), AC-45 to AC-50 results, three mutation checks, Summary section check. |
 | 0.2 | 2026-11-28 | Tanadet Nuchaikaew | Regression on `sprint-3-staging` at `b116103` before the candidate release. |
+| 0.3 | 2026-12-02 | Tanadet Nuchaikaew | TC-E2E-08 (AC-51) passed with three mutation checks. |
+| 0.4 | 2026-12-02 | Tanadet Nuchaikaew | PR #81 review: branch references replaced by the PR and its merge commit. |
+| 0.5 | 2026-12-02 | Tanadet Nuchaikaew | TC-SUM-08 RED and GREEN for the one-snapshot counts. |

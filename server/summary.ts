@@ -1,4 +1,4 @@
-import type { PrismaClient } from '@prisma/client';
+import { Prisma, type PrismaClient } from '@prisma/client';
 import express from 'express';
 import { asyncRoute, currentAccount, sendError } from './http.js';
 import { assignedMachine } from './machines.js';
@@ -49,7 +49,9 @@ export function createSummaryRouter(database: PrismaClient, clock: () => number,
 
     const inRange = { machineId: { in: machineIds }, startAt: { gte: range.start, lt: range.end } };
     const confirmed = { status: 'confirmed' };
-    const [open, booked, bookable] = await Promise.all([
+    // One REPEATABLE READ transaction, so the three counts come from the same snapshot even
+    // while bookings change (TC-SUM-08). Separate reads could show booked + bookable above open.
+    const [open, booked, bookable] = await database.$transaction([
       database.slot.count({ where: { ...inRange, closedAt: null } }),
       database.slot.count({ where: { ...inRange, bookings: { some: confirmed } } }),
       database.slot.count({
@@ -60,7 +62,7 @@ export function createSummaryRouter(database: PrismaClient, clock: () => number,
           bookings: { none: confirmed },
         },
       }),
-    ]);
+    ], { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead });
     response.json({ from: range.from, to: range.to, machineId, open, booked, bookable });
   }));
 

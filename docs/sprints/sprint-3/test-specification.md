@@ -15,7 +15,8 @@ The Sprint 1 and Sprint 2 fixtures apply: a separate migrated PostgreSQL test da
 | TC-SUM-05 · API | AC-49 | Requests with `from > to`; `from` missing; `to` missing; `from=2031-1-5`; `from=2031-02-30`; a 32-day range (2031-03-01..2031-04-01); a 31-day range (2031-03-01..2031-03-31). | `400 INVALID_DATE_RANGE` for each of the first six, with no counts in the body. The 31-day range returns `200`. |
 | TC-SUM-06 · API | AC-50 | Operator B with `machineId` = `GPU-01`; operator A with an unknown ID, with `machineId=x`, with an empty `machineId=` and with `machineId` given twice; student A; no cookie. Each with a valid range. | `403 MACHINE_NOT_ASSIGNED`, `404 MACHINE_NOT_FOUND` four times, `403 FORBIDDEN`, `401 AUTH_REQUIRED`. No body contains `open`, `booked` or `bookable`. |
 | TC-SUM-07 · API | Check order | Operator B with `machineId` = `GPU-01` and `from > to`. | `403 MACHINE_NOT_ASSIGNED`, not `400`: the machine is checked before the range. |
-| TC-E2E-08 · UI | AC-51 | Browser: operator A opens Summary, picks date D and `GPU-01`, reads the counts; student A books a slot on D in another context; operator A refreshes the summary. | The counts show with their labels and change by one booked and one fewer bookable after the refresh. Remaining work after Deliverable 2. |
+| TC-SUM-08 · API | One snapshot (AC-45, D-11) | Eight slots on one date. For 3 seconds a writer books and cancels them in turn while operator A requests the summary four at a time. | Every response has `open` 8 and `booked + bookable <= open`; more than 20 reads. |
+| TC-E2E-08 · UI | AC-51 | Browser: operator A opens Summary, picks date D and `GPU-01`, reads the counts; student A books a slot on D in another context; operator A refreshes the summary. | The counts show with their labels and change by one booked and one fewer bookable after the refresh. Passed in PR #81 (`9b373a0`). |
 
 ## Revisions to earlier tests
 
@@ -32,3 +33,4 @@ None. F-08 adds a route and changes no existing response, so any change in a Spr
 |---|---|---|---|
 | 0.1 | 2026-11-27 | Tanadet Nuchaikaew | Initial F-08 test design for contract 0.1: TC-SUM-01 to 07 and TC-E2E-08. |
 | 0.2 | 2026-11-27 | Tanadet Nuchaikaew | PR #72 review: operator C with no machines in TC-SUM-03; empty and repeated `machineId` in TC-SUM-06. |
+| 0.3 | 2026-12-02 | Tanadet Nuchaikaew | TC-SUM-08 for the PR #77 review suggestion (counts from one snapshot). PR #83 review: read count matches the test; TC-E2E-08 row points to PR #81. |
