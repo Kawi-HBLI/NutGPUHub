@@ -1,6 +1,6 @@
 # UAT Re-test of F-05 to F-08
 
-Status: ready to hand off. Results are recorded below by the UAT Team after the session.
+Status: run by the UAT Team on 2026-12-03. All four cases passed with no findings. Signed by one of the two UAT Team members; the second has not yet confirmed.
 
 These cases let the UAT Team check the Sprint 2 and Sprint 3 behavior of NutGPUHub on the public URL without help from us. They cover cancel (F-05), move (F-06), close a slot (F-07) and the booking summary (F-08). The Sprint 1 journey was accepted in the Lab 6 UAT ([Lab 6 UAT cases](../../labs/lab-06/uat-cases.md)); UAT-07 to UAT-10 reuse its accounts and conventions and continue its numbering.
 
@@ -119,10 +119,25 @@ Filled in by the UAT Team. Use one row per case; a case passes only when every s
 
 | Case | Date and tester | Version (footer) | Result (Pass / Fail) | Observations | Finding ID |
 |---|---|---|---|---|---|
-| UAT-07 | | | | | |
-| UAT-08 | | | | | |
-| UAT-09 | | | | | |
-| UAT-10 | | | | | |
+| UAT-07 | 2026-12-03, Bank848 (Claude-driven) | 5c48cf6 | Pass | All 10 steps matched. Booking #11 (`student-a`, 09:00) cancelled with "Cancelled at 11:14 on 2026-12-03" and no Cancel or Move button; 09:00 offered again; `student-b` booked it as #14 and the schedule showed "Booked by student-b (booking #14)". Steps 9 and 10: `operator-b` opened `GPU-02` 09:00 and `student-a` booked it as #16 although the cancelled #11 was at 09:00. See limits 3 and 4. | none |
+| UAT-08 | 2026-12-03, Bank848 (Claude-driven) | 5c48cf6 | Pass | #12 (10:00) moved to 11:00: "Your booking was moved.", #12 Rescheduled with "New booking #13", #13 Confirmed on 11:00 with "Moved from booking #12". After reload 10:00 offered, 11:00 not. Operator schedule: 10:00 Available, 11:00 "Booked by student-a (booking #13)". See limits 3 and 5. | none |
+| UAT-09 | 2026-12-03, Bank848 (Claude-driven) | 5c48cf6 | Pass | The booked 11:00 row had no Close button. 15:00: Keep open left it Available; Confirm close gave "Slot closed." and the row Closed with no Close button. `student-a` no longer saw 15:00. See limit 6. | none |
+| UAT-10 | 2026-12-03, Bank848 (Claude-driven) | 5c48cf6 | Pass | `GPU-01` and All my machines: 3 / 2 / 1. After `student-a` booked #15 (10:00): 3 / 3 / 0. Reversed dates gave the range error and no counts. `operator-b`: Machine list `GPU-02` only; 0 / 0 / 0 before UAT-07 step 9 and 1 / 1 / 0 after step 10, no `GPU-01` slots counted. `student-b`: no Summary card. | none |
+
+"Claude-driven": the UAT Team ran the cases through Claude in their own browser (BrowserOS) on behalf of Sitthichai Phirompan, as their results file states. The Product Team did not take part in the run.
+
+#### Limits of the run
+
+As reported by the UAT Team:
+
+1. One browser profile was used, so the four accounts were signed in one after another, not at the same time. Each account was signed out first.
+2. The order differed from the handoff: `operator-a` opened 09:00, 10:00, 11:00 and 15:00 in one session, and `student-a` booked 09:00 and 10:00 together. The state before each case still matched its preconditions.
+3. The UAT-07 step 3 and 4 dialog (Confirm cancellation / Keep booking) was checked on booking #12 before it was moved, not on #11. #11 was then cancelled with Confirm cancellation as in step 5.
+4. UAT-07 step 8 and UAT-08 step 7 were read as page text of the operator schedule. No screenshots were taken.
+5. In UAT-08 step 3 the buttons were read by their accessible name "Move to GPU-01 at HH:MM"; the visible label "Move here" was not checked separately.
+6. UAT-09 step 2 was checked by the absence of a Close button on the 09:00 and 11:00 rows.
+7. Steps 1 to 8 of UAT-07 were run on handoff 0.1; steps 9 and 10 and the `operator-b` re-read in UAT-10 step 7 were run after 0.2 arrived. The version under test was the same.
+8. Data left in the live database: `GPU-01` slots on 2026-12-21 at 09:00, 10:00, 11:00 and 15:00, a `GPU-02` slot at 09:00 on the same date, and bookings #11 to #16. A rerun needs a new date D.
 
 ### Findings
 
@@ -130,15 +145,15 @@ Use one row per finding, with IDs NF-03 onward (NF-01 and NF-02 were the Lab 6 f
 
 | ID | Case and step | What happened | Expected | Severity (Major / Minor / Cosmetic) | Product Team response |
 |---|---|---|---|---|---|
-| | | | | | |
+| — | — | None reported | — | — | — |
 
 ### Sign-off
 
 | Item | Value |
 |---|---|
-| UAT Team decision | *Accept / Accept with minor limitations / Reject* |
-| Signed by | *UAT Team member names* |
-| Date | |
+| UAT Team decision | Accept |
+| Signed by | Sitthichai Phirompan (`Bank848`). Kamolpop Vitayarat has not yet confirmed. |
+| Date | 2026-12-03 |
 
 ## Version history
 
@@ -146,3 +161,4 @@ Use one row per finding, with IDs NF-03 onward (NF-01 and NF-02 were the Lab 6 f
 |---|---|---|---|
 | 0.1 | 2026-12-03 | Tanadet Nuchaikaew | UAT-07 to UAT-10 for F-05 to F-08, handoff for the deployed `d2-candidate`, results and findings forms. |
 | 0.2 | 2026-12-03 | Tanadet Nuchaikaew | PR #84 review: UAT-07 covers the second part of AC-27; AC-39 and AC-50 UI sides added to the Covers lines. |
+| 0.3 | 2026-12-03 | Tanadet Nuchaikaew | UAT Team results recorded: four passes, no findings, limits of the run, sign-off by one member. |

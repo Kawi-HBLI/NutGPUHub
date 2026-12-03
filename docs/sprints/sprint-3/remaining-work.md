@@ -15,8 +15,8 @@ Status of the Sprint 3 work at the Deliverable 2 candidate, and what is left for
 | Item | Current status | Remaining action | Owner | Target date |
 |---|---|---|---|---|
 | F-08 AC-51 and TC-E2E-08 | Done: PR #81 merged (`9b373a0`); no card change was needed | None before the final release | Tanadet (author), Thawat (review) | 6 Dec 2026 |
-| F-08 consistent counts (PR #77 review, optional) | Decided yes: TC-SUM-08 showed mixed counts; the counts now run in one `RepeatableRead` transaction (PR #83) | Review and merge PR #83 | Tanadet (author), Thawat (review) | 6 Dec 2026 |
-| UAT re-test of F-05 to F-08 | Not started | Ask the UAT team to retest the affected journeys on the deployed candidate and record their findings in the register | Tanadet (author), Thawat (review) | 9 Dec 2026 |
+| F-08 consistent counts (PR #77 review, optional) | Decided yes: TC-SUM-08 showed mixed counts; the counts now run in one `RepeatableRead` transaction (PR #83) | None; PR #83 merged | Tanadet (author), Thawat (review) | 6 Dec 2026 |
+| UAT re-test of F-05 to F-08 | Done: UAT-07 to UAT-10 passed on `5c48cf6` with no findings ([UAT re-test](uat-retest.md)); signed by Sitthichai Phirompan | Second UAT Team member to confirm the sign-off; nothing to add to the change register | Tanadet (author), Thawat (review) | 9 Dec 2026 |
 | Final regression, release and tag | Not started | Full suites on the final candidate, release to `main`, deployed check, final tag | Tanadet (author), Thawat (review and merge) | 13 Dec 2026 |
 | Final report and demonstration video | Not started | Write the report and record the video from the final release | Tanadet and Thawat | 13 Dec 2026 |
 
@@ -28,3 +28,4 @@ Status of the Sprint 3 work at the Deliverable 2 candidate, and what is left for
 | 0.2 | 2026-12-02 | Tanadet Nuchaikaew | TC-E2E-08 written and passing. |
 | 0.3 | 2026-12-02 | Tanadet Nuchaikaew | PR #81 merged; branch references replaced by the PR. |
 | 0.4 | 2026-12-02 | Tanadet Nuchaikaew | Consistent counts decided and fixed in PR #83; PR #82 review note on the Summary section row. |
+| 0.5 | 2026-12-03 | Tanadet Nuchaikaew | UAT re-test results recorded. |
